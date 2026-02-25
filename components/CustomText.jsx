@@ -1,25 +1,14 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 const CustomText = ({ primaryText, secondaryText }) => {
   return (
-    <View>
-      <Text style={styles.primaryText}>{primaryText}</Text>
-      <Text style={styles.secondaryText}>{secondaryText}</Text>
+    <View className="justify-center items-center w-full px-6 gap-4 ">
+      <Text className="text-zinc-700 font-bold text-3xl">{primaryText}</Text>
+      <Text className="text-gray-400 font-normal text-lg text-center">
+        {secondaryText}
+      </Text>
     </View>
   );
 };
 
 export default CustomText;
-
-const styles = StyleSheet.create({
-  primaryText: {
-    color: "#6b7584",
-    fontWeight: "bold",
-    letterSpacing: 0.5,
-  },
-  secondaryText: {
-    color: "#a8a8ae",
-    fontWeight: "200",
-    letterSpacing: 0.5,
-  },
-});

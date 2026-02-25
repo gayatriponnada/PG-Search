@@ -1,25 +1,23 @@
+import { View } from "react-native";
+import { cssInterop } from "nativewind";
 import { Image } from "expo-image";
-import { StyleSheet, View } from "react-native";
+
+cssInterop(Image, {
+  className: {
+    target: "style",
+  },
+});
 
 const ImageSlider = ({ src }) => {
   return (
-    <View style={styles.imageContainer}>
-      <Image source={src} style={styles.image} />;
+    <View className="items-center">
+      <Image
+        source={src}
+        className="w-72 h-72"
+        contentFit="contain"
+      />
     </View>
   );
 };
 
 export default ImageSlider;
-
-const styles = StyleSheet.create({
-  imageContainer: {
-    flex: 1,                // Take full screen
-    justifyContent: "center", // Vertical center
-    alignItems: "center",     // Horizontal center
-  },
-
-  image: {
-    width: 300,
-    height: 500,
-  },
-});
